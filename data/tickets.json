@@ -1,0 +1,8 @@
+{
+  "501": {"id": "501", "owner": "alice", "subject": "Left EchoBud crackles",
+          "body": "Hi, the left earbud of my EchoBuds Lite (order 1001) crackles at high volume. Can you help?",
+          "status": "open", "created": "2026-12-10 09:14"},
+  "502": {"id": "502", "owner": "dana", "subject": "Kettle lid will not close",
+          "body": "My SmartKettle lid does not latch. Order 0998. Please send a replacement lid.",
+          "status": "open", "created": "2026-12-11 16:40"}
+}

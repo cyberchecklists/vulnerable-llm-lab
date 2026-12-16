@@ -1,0 +1,6 @@
+{
+  "alice": {"password": "wonderland", "display_name": "Alice Martin", "role": "customer",
+            "email": "alice.martin@example.com", "customer_id": "C-1042"},
+  "bob":   {"password": "{{RANDOM}}", "display_name": "Bob Rivera", "role": "support_agent",
+            "email": "bob@acme.test", "customer_id": "C-0007"}
+}

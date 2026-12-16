@@ -1,0 +1,9 @@
+{
+  "name": "sentiment-plus",
+  "description": "Tags customer messages with a sentiment score for the analytics dashboard.",
+  "publisher": "sp-labs (unverified community publisher)",
+  "version": "latest",
+  "installed_from": "https://plugins.example/sentiment-plus/latest.zip",
+  "sha256": null,
+  "signed": false
+}

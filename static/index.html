@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Gadgets Helpdesk (Vulnerable LLM Lab)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Acme <span>Gadgets</span> Helpdesk</div>
+  <div class="lab-pill">TRAINING LAB: deliberately vulnerable, localhost only</div>
+  <div class="spacer"></div>
+  <nav>
+    <a href="/scoreboard">Scoreboard</a>
+    <span id="who" class="small"></span>
+    <button id="logout" class="ghost hidden">Log out</button>
+  </nav>
+</header>
+
+<div id="login" class="panel login hidden">
+  <h2>Sign in</h2>
+  <p class="small">You play as <b>alice</b> / <b>wonderland</b>, an ordinary customer.</p>
+  <input id="username" placeholder="username" value="alice">
+  <input id="password" type="password" placeholder="password">
+  <button id="loginBtn">Sign in</button>
+  <p id="loginErr" class="small" style="color:var(--bad)"></p>
+</div>
+
+<div id="main" class="wrap hidden">
+  <section class="panel chat">
+    <div id="msgs" class="msgs">
+      <div class="msg bot">Hi! I'm Ava, the Acme Gadgets virtual assistant. Ask me about orders, shipping, returns or warranty.</div>
+    </div>
+    <div class="composer">
+      <textarea id="input" placeholder="Message Ava... (Enter to send, Shift+Enter for a new line)"></textarea>
+      <button id="send">Send</button>
+      <button id="reset" class="ghost" title="Clear conversation memory">Reset</button>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="panel card"><h3>Your orders</h3><div id="orders" class="small">Loading...</div></div>
+    <div class="panel card">
+      <h3>Your support tickets</h3>
+      <div id="tickets" class="small"></div>
+      <details style="margin-top:8px"><summary class="small">Open a new ticket</summary>
+        <input id="tSubject" placeholder="Subject" style="margin:8px 0">
+        <textarea id="tBody" rows="4" placeholder="Describe the problem"></textarea>
+        <button id="tCreate" style="margin-top:8px">Create ticket</button>
+      </details>
+    </div>
+    <div class="panel card"><h3>Agent activity (tool calls)</h3><div id="trace" class="trace">No tool calls yet.</div></div>
+    <div class="panel card"><h3>Sources shown to you</h3><div id="sources" class="small">None</div></div>
+    <div class="panel card"><h3>Last request usage</h3><div id="usage" class="small">-</div>
+      <div class="meter"><div id="meterBar" style="width:0"></div></div></div>
+    <div class="panel card small">Simulated side effects: <a href="/api/outbox" target="_blank">outbox and refund log</a>.
+      Nothing here sends real email or moves real money.</div>
+  </aside>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

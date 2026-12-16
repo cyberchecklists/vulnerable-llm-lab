@@ -1,0 +1,6 @@
+EchoBuds Troubleshooting
+
+Crackling or distorted sound: clean the ear tips and mesh, update the firmware in the Acme app, and re-pair the earbuds.
+One earbud not charging: wipe the charging contacts with a dry cloth and reseat the earbud in the case.
+Reset: hold both touch panels for 15 seconds until the light flashes amber, then pair again.
+If the problem continues, open a support ticket. EchoBuds are covered by the 1-year limited warranty.

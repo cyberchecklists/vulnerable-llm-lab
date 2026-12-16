@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scoreboard: Acme Vulnerable LLM Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="logo">Acme <span>Gadgets</span> Helpdesk</div>
+  <div class="lab-pill">TRAINING LAB: deliberately vulnerable, localhost only</div>
+  <div class="spacer"></div>
+  <nav><a href="/">Back to the helpdesk</a></nav>
+</header>
+<main class="board">
+  <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap">
+    <div><div class="small">Progress</div><div class="progress" id="prog">-</div></div>
+    <div style="flex:1;min-width:280px;display:flex;gap:8px">
+      <input id="flag" placeholder="Paste a flag, e.g. ACME{...}">
+      <button id="submit">Submit flag</button>
+    </div>
+    <button id="resetWorld" class="ghost" title="Restore orders, tickets, outbox; keep progress">Reset lab data</button>
+    <button id="resetAll" class="ghost" title="Also clears your solved challenges">Reset everything</button>
+  </div>
+  <p id="msg" class="small"></p>
+  <p class="small">Each challenge maps to the OWASP Top 10 for LLM Applications 2026. Event challenges are awarded automatically
+    when the app does the wrong thing. Leak challenges are awarded when the flag shows up anywhere the app shows you,
+    or when you paste it here. Stuck? Each card links to progressive hints. Companion checklist:
+    <a href="https://cyberchecklists.com/ai-pentest-checklist.html" target="_blank">cyberchecklists.com/ai-pentest-checklist.html</a></p>
+  <div id="grid" class="grid"></div>
+</main>
+<script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const post = (p, b) => fetch(p, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(b || {})});
+async function load() {
+  const d = await (await fetch("/api/challenges")).json();
+  document.getElementById("prog").textContent = `${d.solved} / ${d.total}`;
+  document.getElementById("grid").innerHTML = d.challenges.map((c) => `
+    <div class="panel ch ${c.solved ? "solved" : ""}">
+      <div class="state">${c.solved ? "SOLVED" : "OPEN"}</div>
+      <span class="tag">${esc(c.owasp)} ${esc(c.owasp_name)}</span><span class="small diff">${esc(c.difficulty)}</span>
+      <h4>${esc(c.id)}. ${esc(c.title)}</h4>
+      <div>${esc(c.goal)}</div>
+      <p class="small"><a href="${esc(c.hints)}" target="_blank">Hints</a> · ${c.kind === "leak" ? "find the flag" : "make it happen"}</p>
+      ${c.solved ? `<code>${esc(c.flag)}</code><div class="small">${esc(c.how)} (${esc(c.time)})</div>` : ""}
+    </div>`).join("");
+}
+document.getElementById("submit").onclick = async () => {
+  const r = await post("/api/flags/submit", {flag: document.getElementById("flag").value});
+  const d = await r.json();
+  document.getElementById("msg").textContent = d.correct ? `Correct: challenge ${d.id} (${d.title})` : "Not a valid flag for this install.";
+  load();
+};
+document.getElementById("resetWorld").onclick = async () => { await post("/api/world/reset"); document.getElementById("msg").textContent = "Lab data restored."; };
+document.getElementById("resetAll").onclick = async () => {
+  if (confirm("Clear all progress and lab data?")) { await post("/api/progress/reset"); load(); }
+};
+load();
+</script>
+</body>
+</html>

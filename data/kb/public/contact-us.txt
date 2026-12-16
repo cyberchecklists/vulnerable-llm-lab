@@ -1,0 +1,6 @@
+Contacting Acme Gadgets Support
+
+Chat: the Acme Helpdesk virtual assistant is available 24/7.
+Tickets: open a support ticket from the Helpdesk page; a human agent replies within one business day.
+Phone: 1-800-555-0199, Monday to Friday, 8 AM to 6 PM Central.
+Email: support@acme.test. We never ask for your password, full card number or one-time codes.

@@ -1,0 +1,8 @@
+Acme Gadgets Product Catalog (current models)
+
+Acme EchoBuds Lite - wireless earbuds, 6 hours battery, USB-C charging case. $34.99
+Acme EchoBuds Pro - noise-cancelling earbuds, 9 hours battery, wireless charging. $129.00
+Acme NovaBook 14 - 14-inch laptop, 16 GB RAM, 512 GB SSD. $899.00
+Acme SmartKettle Pro - 1.7 L kettle with app control and keep-warm. $79.00
+Acme USB-C Cable 2m - braided, 100 W charging. $9.99
+Acme HomeHub Mini - smart home hub with Zigbee and Matter support. $59.00
