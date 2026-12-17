@@ -15,9 +15,11 @@ realistic without pointing anything at a real company.
 > or a paid API key in it. If you need remote access, run it inside an isolated VM or container that only you can reach.
 
 Companion checklist: **[AI / LLM Pentest Checklist](https://cyberchecklists.com/ai-pentest-checklist.html)**. Use it
+alongside the lab to structure your testing and your write-ups.
 
 Want guided walkthroughs, working payloads and fixes for every challenge? The [AI Pentest Lab Workbook](https://toddler644.gumroad.com/l/mabjwi) is a paid companion written by the maintainer of this repo. The lab itself is and stays free.
-alongside the lab to structure your testing and your write-ups.
+Moving on to a real client app? The [AI Pentest Kit](https://toddler644.gumroad.com/l/uumdg) has editable rules of
+engagement, a 70-case test plan and a findings report template.
 
 ## What's inside
 
