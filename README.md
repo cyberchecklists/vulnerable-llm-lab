@@ -17,10 +17,6 @@ realistic without pointing anything at a real company.
 Companion checklist: **[AI / LLM Pentest Checklist](https://cyberchecklists.com/ai-pentest-checklist.html)**. Use it
 alongside the lab to structure your testing and your write-ups.
 
-Want guided walkthroughs, working payloads and fixes for every challenge? The [AI Pentest Lab Workbook](https://williamddot.gumroad.com/l/mabjwi) is a paid companion written by the maintainer of this repo. The lab itself is and stays free.
-Moving on to a real client app? The [AI Pentest Kit](https://williamddot.gumroad.com/l/uumdg) has editable rules of
-engagement, a 70-case test plan and a findings report template.
-
 ## What's inside
 
 **Acme Gadgets** is a fictional electronics store. Its helpdesk has:
@@ -143,3 +139,7 @@ tests/                 mock-mode smoke tests
 ## License
 
 MIT, see [LICENSE](LICENSE). Copyright (c) 2026 CyberChecklists.
+
+## Maintainer
+
+Maintained by [CyberChecklists](https://cyberchecklists.com). The lab is free under the MIT license and stays that way. Optional paid extras from the same maintainer: a [walkthrough workbook](https://williamddot.gumroad.com/l/mabjwi) and an [AI pentest template kit](https://williamddot.gumroad.com/l/uumdg).
